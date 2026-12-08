@@ -93,6 +93,14 @@
   .s-tall{grid-column:span 3;grid-row:span 3}
   .s-mid{grid-column:span 3;grid-row:span 2}
 
+  .tabs{display:flex;gap:10px;margin:-24px 0 36px;flex-wrap:wrap}
+  .tab{background:none;border:1px solid var(--line);color:var(--muted);font:500 12px "Source Sans 3",sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:12px 20px;cursor:pointer;transition:.2s}
+  .tab:hover{color:var(--ink);border-color:var(--accent)}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#3a0a12}
+  .masonry{columns:3 300px;column-gap:14px}
+  .masonry .ph{break-inside:avoid;margin:0 0 14px;display:block}
+  .masonry .ph img{height:auto}
+  [hidden]{display:none!important}
   /* LIGHTBOX */
   .lb{position:fixed;inset:0;background:rgba(40,6,12,.97);display:none;align-items:center;justify-content:center;z-index:10;padding:70px 80px}
   .lb.open{display:flex}
@@ -145,7 +153,7 @@
       <li><a href="#bio">Biografija</a></li>
       <li><a href="#put">Životni put</a></li>
       <li><a href="#prijatelji">Prijatelji</a></li>
-      <li><a href="#arhiv">Arhiv</a></li>
+      <li><a href="#arhiv">Galerija</a></li>
     </ul>
   </div>
 </nav>
@@ -224,10 +232,15 @@
 <section id="arhiv">
   <div class="wrap">
     <div class="head">
-      <div><div class="label">04 — Arhiv</div></div>
+      <div><div class="label">04 — Galerija</div></div>
       <h2>Fotografije i uspomene</h2>
     </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-t="arhiv" role="tab" aria-selected="true">Arhiv · 1970-e i 1980-e</button>
+      <button class="tab" data-t="uspomene" role="tab" aria-selected="false">Uspomene</button>
+    </div>
     <div class="grid" id="gallery"></div>
+    <div class="masonry" id="uspomene" hidden></div>
   </div>
 </section>
 
@@ -259,21 +272,31 @@
     ["09.jpg","Osamdesete","Nazdravlje!","s-wide"],
     ["05.jpg","Osamdesete","Noćni izlazak","s-tall"]
   ];
-  const g=document.getElementById('gallery');
-  photos.forEach((p,i)=>{
-    const f=document.createElement('figure');
-    f.className='ph '+p[3]; f.tabIndex=0;
-    f.innerHTML=`<img src="img/${p[0]}" alt="${p[2]}" loading="lazy"><figcaption><small>${p[1]}</small>${p[2]}</figcaption>`;
-    f.addEventListener('click',()=>open(i));
-    f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}});
-    g.appendChild(f);
-  });
+  const memories = [["u/u01.jpg", "Porodica", "Na kauču"], ["u/u02.jpg", "Druženje", "Uz osmijeh"], ["u/u03.jpg", "Za stolom", "Ručak u bašti"], ["u/u04.jpg", "Druženje", "Za stolom u bašti"], ["u/u05.jpg", "Kod kuće", "Večer s prijateljima"], ["u/u06.jpg", "Kod kuće", "Zajednička fotografija"], ["u/u07.jpg", "Kod kuće", "Trojica u fotelji"], ["u/u08.jpg", "Kod kuće", "Dobro raspoloženje"], ["u/u09.jpg", "Kod kuće", "Uz kafu"], ["u/u10.jpg", "Izlazak", "Večernje druženje"], ["u/u11.jpg", "Proslava", "Na veselju"], ["u/u12.jpg", "Proslava", "Uz muziku uživo"], ["u/u13.jpg", "Proslava", "Na proslavi"], ["u/u14.jpg", "Proslava", "Svečano veče"], ["u/u15.jpg", "Odmor", "U prirodi"], ["u/u16.jpg", "Odmor", "Wellness"]];
+  const sets={arhiv:photos,uspomene:memories};
+  let list=photos,cur=0;
+  function build(el,arr,cls){
+    arr.forEach((p,i)=>{
+      const f=document.createElement('figure');
+      f.className='ph '+(cls?p[3]:''); f.tabIndex=0;
+      f.innerHTML=`<img src="img/${p[0]}" alt="${p[2]}" loading="lazy"><figcaption><small>${p[1]}</small>${p[2]}</figcaption>`;
+      f.addEventListener('click',()=>open(arr,i));
+      f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(arr,i)}});
+      el.appendChild(f);
+    });
+  }
+  build(document.getElementById('gallery'),photos,true);
+  build(document.getElementById('uspomene'),memories,false);
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    document.getElementById('gallery').hidden=b.dataset.t!=='arhiv';
+    document.getElementById('uspomene').hidden=b.dataset.t!=='uspomene';
+  }));
   const lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cnt=document.getElementById('lbCount');
-  let cur=0;
-  function show(){const p=photos[cur];img.src='img/'+p[0];img.alt=p[2];cap.innerHTML='<span>'+p[1]+'</span> &nbsp;·&nbsp; '+p[2];cnt.textContent=String(cur+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');}
-  function open(i){cur=i;show();lb.classList.add('open');document.body.style.overflow='hidden';}
+  function show(){const p=list[cur];img.src='img/'+p[0];img.alt=p[2];cap.innerHTML='<span>'+p[1]+'</span> &nbsp;·&nbsp; '+p[2];cnt.textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');}
+  function open(arr,i){list=arr;cur=i;show();lb.classList.add('open');document.body.style.overflow='hidden';}
   function close(){lb.classList.remove('open');document.body.style.overflow='';}
-  function step(d){cur=(cur+d+photos.length)%photos.length;show();}
+  function step(d){cur=(cur+d+list.length)%list.length;show();}
   lb.querySelector('.close').onclick=close;
   lb.querySelector('.prev').onclick=e=>{e.stopPropagation();step(-1)};
   lb.querySelector('.next').onclick=e=>{e.stopPropagation();step(1)};
