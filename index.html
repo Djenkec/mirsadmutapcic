@@ -64,12 +64,21 @@
   .bio .text p:first-child:first-letter{font-family:Fraunces,Georgia,serif;float:left;font-size:64px;line-height:.85;padding:6px 10px 0 0;color:var(--ink)}
 
   /* TIMELINE */
-  .tl{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-  .tl div{padding:36px 28px 8px 0;position:relative}
-  .tl div:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--accent);border-radius:50%}
-  .tl .yr{font-family:Fraunces,Georgia,serif;font-size:44px;line-height:1}
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);column-gap:28px;row-gap:48px}
+  .tl>div{padding:32px 0 8px;position:relative;border-top:1px solid var(--line)}
+  .tl>div:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--accent);border-radius:50%}
+  .tl .yr{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,3.2vw,44px);line-height:1}
   .tl h3{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--accent);margin:16px 0 8px}
-  .tl p{font-size:14px;color:var(--muted)}
+  .tl p{font-size:15px;color:var(--muted)}
+  .tl .yr{white-space:nowrap}
+  .fr{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .city{background:var(--bg2);border-top:2px solid var(--accent);padding:28px 26px 30px}
+  .city h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1}
+  .city .note{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-top:8px}
+  .city ul{list-style:none;margin-top:18px}
+  .city li{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .city li:last-child{border-bottom:0}
+  .city li i{font-style:normal;color:var(--accent)}
 
   /* GALLERY */
   .grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:14px}
@@ -103,6 +112,7 @@
   footer .brand{font-family:Fraunces,Georgia,serif;font-size:22px}
   footer p{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 
+  @media (max-width:1100px){ .fr{grid-template-columns:1fr 1fr} }
   @media (max-width:900px){
     nav ul{gap:18px}
     .hero{grid-template-columns:1fr;min-height:auto;gap:56px;padding:56px 22px 80px}
@@ -111,7 +121,9 @@
     .facts div{grid-template-columns:1fr;gap:4px}
     .head,.bio{grid-template-columns:1fr;gap:24px}
     .bio .text{columns:1}
-    .tl{grid-template-columns:1fr 1fr;row-gap:20px}
+    .tl{grid-template-columns:1fr 1fr;row-gap:32px;column-gap:20px}
+    .tl .yr{font-size:27px}
+    .fr{grid-template-columns:1fr;gap:18px}
     section{padding:80px 0}
     .grid{grid-auto-flow:dense;grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:10px}
     .s-wide{grid-column:span 2;grid-row:span 2}
@@ -132,6 +144,7 @@
     <ul>
       <li><a href="#bio">Biografija</a></li>
       <li><a href="#put">Životni put</a></li>
+      <li><a href="#prijatelji">Prijatelji</a></li>
       <li><a href="#arhiv">Arhiv</a></li>
     </ul>
   </div>
@@ -163,11 +176,12 @@
       <h2>Od Kiseljaka do Helmonda</h2>
     </div>
     <div class="bio">
-      <aside>Jedan život, tri nadimka i mnogo prijatelja.</aside>
+      <aside>Kiseljak, Visoko, München, Helmond: jedan život, tri nadimka i mnogo prijatelja.</aside>
       <div class="text">
         <p>Mirsad Mutapčić rođen je 1. juna 1956. godine u Kiseljaku, u Bosni i Hercegovini. Među prijateljima nikada nije bio samo jedno ime: za jedne je Lojpo, za druge Mirso, a za neke jednostavno Miki.</p>
-        <p>Fotografije sačuvane na ovoj stranici vode kroz sedamdesete i osamdesete godine: druženja, proslave, vjenčanja i duge večeri uz pjesmu i dobro društvo.</p>
-        <p>Danas živi u Helmondu, u Holandiji. Ovaj arhiv nastao je da te uspomene sačuva na jednom mjestu, za porodicu, prijatelje i sve koji su bili dio tog puta.</p>
+        <p>Školu „Ivan Goran Kovačić“ u Kiseljaku završava 1970. godine. Od sedamdesetih radi kao konobar u Kiseljaku i Visokom.</p>
+        <p>Osamdesetih godina odlazi u München. Prva supruga mu je Magda, Slovenka, s kojom ima kćerke Rebeku i Melani. Od 1991. do 1996. godine zaposlen je u Kripo München, a od 1996. do 2000. godine u LKA Bayern.</p>
+        <p>Danas živi u Helmondu, u Holandiji, sa drugom suprugom Jasminom Mujkić Jasom. Ovaj arhiv nastao je da te uspomene sačuva na jednom mjestu, za porodicu, prijatelje i sve koji su bili dio tog puta.</p>
       </div>
     </div>
   </div>
@@ -181,9 +195,28 @@
     </div>
     <div class="tl">
       <div><div class="yr">1956</div><h3>Rođenje</h3><p>1. juna u Kiseljaku, Bosna i Hercegovina.</p></div>
-      <div><div class="yr">1970-e</div><h3>Mladost</h3><p>Druženja, Kasindol i prve zajedničke fotografije s prijateljima.</p></div>
-      <div><div class="yr">1980-e</div><h3>Dobra vremena</h3><p>Proslave, vjenčanja i večeri uz mikrofon i muziku.</p></div>
-      <div><div class="yr">Danas</div><h3>Helmond</h3><p>Živi u Helmondu, Holandija. U 2026. obilježio 70. rođendan.</p></div>
+      <div><div class="yr">1970</div><h3>Škola</h3><p>Škola „Ivan Goran Kovačić“, Kiseljak.</p></div>
+      <div><div class="yr">1970-e</div><h3>Konobar</h3><p>Radi kao konobar u Kiseljaku i Visokom.</p></div>
+      <div><div class="yr">1980-e</div><h3>München</h3><p>Odlazi u München. Prva supruga Magda, Slovenka; kćerke Rebeka i Melani.</p></div>
+      <div><div class="yr">1991–1996</div><h3>Kripo München</h3><p>Uposlenik u radnom odnosu u Kripo München.</p></div>
+      <div><div class="yr">1996–2000</div><h3>LKA Bayern</h3><p>Uposlenik LKA Bayern.</p></div>
+      <div><div class="yr">Danas</div><h3>Helmond</h3><p>Živi u Helmondu, Holandija, sa drugom suprugom Jasminom Mujkić Jasom.</p></div>
+      <div><div class="yr">2026</div><h3>70 godina</h3><p>1. juna 2026. obilježio 70. rođendan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="prijatelji">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">03 — Prijatelji</div></div>
+      <h2>Ljudi koji su bili tu</h2>
+    </div>
+    <div class="fr">
+      <div class="city"><h3>Kiseljak</h3><p class="note">Najbolji prijatelji</p><ul><li>Boris Duno Coto</li><li>Dragan Vidović</li><li>Vinko Vidović</li></ul></div>
+      <div class="city"><h3>München</h3><ul><li>Džemo Kosović</li><li>Tajis Kosović</li><li>Nedžmedin Ljulji <i>Zeka</i></li><li>Jilmaz Mustafa</li><li>Hasib</li><li>Esad Blagajčević <i>Eso</i></li><li>Vilfrired</li><li>Eysell</li><li>Manfred Kotimaer</li><li>Andreas Hartinger</li><li>Manfred Gauster</li></ul></div>
+      <div class="city"><h3>Frankfurt</h3><ul><li>Muhidin Mujkić <i>Nula</i></li><li>Boris Pajić</li></ul></div>
+      <div class="city"><h3>Helmond</h3><ul><li>Jasmina Mujkić <i>Jasa</i></li><li>Mehmed Mutap</li><li>Haris Mutap</li></ul></div>
     </div>
   </div>
 </section>
@@ -191,7 +224,7 @@
 <section id="arhiv">
   <div class="wrap">
     <div class="head">
-      <div><div class="label">03 — Arhiv</div></div>
+      <div><div class="label">04 — Arhiv</div></div>
       <h2>Fotografije i uspomene</h2>
     </div>
     <div class="grid" id="gallery"></div>
